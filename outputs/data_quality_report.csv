@@ -1,0 +1,11 @@
+Check,Count,Interpretation
+Rows,10194,All source rows included
+Columns,25,Expected 18 source columns
+Exact duplicate rows,0,No exact duplicates found
+Rows with any missing value,0,No missing values found
+Negative sales rows,0,None found
+Negative gross profit rows,0,None found
+Negative cost rows,0,None found
+Rows where Sales != Gross Profit + Cost,0,Financial equation holds within rounding tolerance
+Ship dates more than 30 days after order date,10194,Review source: observed ship dates are 2026–2030 while orders are 2024–2025
+Ship dates after 2026-10-11,9823,Do not use ship-date KPIs until dates are verified

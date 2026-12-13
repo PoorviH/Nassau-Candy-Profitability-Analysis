@@ -1,0 +1,41 @@
+Assumption: imported table is named candy_orders and field names use underscores.
+
+Total Revenue = SUM(candy_orders[sales])
+
+Total Gross Profit = SUM(candy_orders[gross_profit])
+
+Total Cost = SUM(candy_orders[cost])
+
+Total Units = SUM(candy_orders[units])
+
+Gross Margin % = DIVIDE([Total Gross Profit], [Total Revenue], 0)
+
+Profit per Unit = DIVIDE([Total Gross Profit], [Total Units], 0)
+
+Revenue Contribution % =
+DIVIDE(
+    [Total Revenue],
+    CALCULATE([Total Revenue], ALL(candy_orders[product_name])),
+    0
+)
+
+Profit Contribution % =
+DIVIDE(
+    [Total Gross Profit],
+    CALCULATE([Total Gross Profit], ALL(candy_orders[product_name])),
+    0
+)
+
+Low Margin Product Count =
+COUNTROWS(
+    FILTER(
+        VALUES(candy_orders[product_name]),
+        CALCULATE([Gross Margin %]) < 0.20
+    )
+)
+
+Notes:
+- Format Gross Margin %, Revenue Contribution %, and Profit Contribution % as percentages.
+- Use weighted margin = total profit / total sales, not the average of row-level margin percentages.
+- For contribution measures that should respect division/date filters but ignore product filters, ALL(product_name) is intentional.
+- If product names are not unique, use product_id in the visual/model.

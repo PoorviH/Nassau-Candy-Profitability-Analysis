@@ -1,0 +1,1 @@
+Place the official Nassau Candy CSV here as nassau_candy.csv, or upload it directly in the Streamlit app.
